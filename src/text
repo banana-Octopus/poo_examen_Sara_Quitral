@@ -1,0 +1,42 @@
+datos a registrar:
+
+-especie (t-rex, velociraptor, triceratops, etc)pk.
+-altura de dinosaurio (buscar alturas acordes a la especie).
+-color, color secundario.
+-edad (bebe, juvenil, adulto).
+-nombre del dinosaruio (ej: pancracio, roberto, aguacate, etc).
+-id.pk
+-poner restriciones a lo que es edad, color secundario (no puede ser igual al color primario),
+id (debe ser 3 numeros, ej: 045, 567, 869).
+
+//extra
+
+- agregar si es macho o hembra.
+-los nombre pueden contener numeros o caracteres especiales
+-la edad es numero entero
+-los colores solo son escritos como negro, blanco, amarillo, morado, etc, no poner colores
+exactos como turquesa, lavanda, perywinkle, para no marearse con las verificaciones de colores
+en el codigo.
+o talvez hacerlo con una lista de colores y seleccionar uno.
+
+TODOS LOS DATOS NO DEBEN SER NULL.
+
+
+
+//datos extra por establecer si es necesario
+
+interfaz:
+
+-imagen de fondo
+-sonido de alerta por errores.
+-video de sirena roja al haber errores, o un mensaje hecho con loquendo
+-mensaje escrito de error.
+-video de confeti al registrar algo correctamente.
+-sonido de felicitaciones al registrar algo correctamente.
+-sonido de la tienda de zelda en el fondo.
+-memes
+-tabla con dinosaurios registrados
+//agregar cosas si es necesario.
+
+
+
