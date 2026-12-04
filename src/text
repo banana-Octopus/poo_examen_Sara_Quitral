@@ -4,10 +4,17 @@ datos a registrar:
 -altura de dinosaurio (buscar alturas acordes a la especie).
 -color, color secundario.
 -edad (bebe, juvenil, adulto).
--nombre del dinosaruio (ej: pancracio, roberto, aguacate, etc).
+-nombre del dinosaruio (ej: pancracio, roberto, aguacate, vegueta777, etc).
 -id.pk
 -poner restriciones a lo que es edad, color secundario (no puede ser igual al color primario),
 id (debe ser 3 numeros, ej: 045, 567, 869).
+
+//datos especiales
+-solo los dinosaruios terrestres tienen colores secundarios y patrones
+-los dinosaurios acuaticos no se reguistran con edad.
+-los dinosaurios acuaticos se registran si son carnivoros, herbiboros o omniboros(dieta).
+-los dinosaurios semi acuaticos reguistran datos de ambos (terrestres y acuaticos).
+-
 
 //extra
 

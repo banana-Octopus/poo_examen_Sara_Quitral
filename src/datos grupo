@@ -5,7 +5,7 @@ propuesta: un negocio de dinosaurios
 
 en este negocio se venderan dinosaurios como mascotas, tamaño real, con distintos colores,
 y con distintas edades, ademas de tener distintas especies y estan separados por
-dinosauios terrestres y acuaticos, como el termino dinosaurio es muy general,
+dinosauios terrestres, acuaticos y semi acuaticos, como el termino dinosaurio es muy general,
 se tomara dinosaruios de todas las eras, como del cambrico hasta el mas moderno.
 
 estos tienen nombres de mascota como pelusa.
@@ -13,5 +13,4 @@ estos tienen nombres de mascota como pelusa.
 el precio que los distingue, los dinosaurios tienen precio base dependiendo de las edades, ademas se añade un cargo extra (10%) si tienen dos colores
 y se añade otro cargo extra (30%) por tamaño del dinosaurio si este supera los 60 cm, y si este es tamaño adulto, si mide mas de 1 metro el cargo sube (50%)
 
-las hembras son mas baratas que los machos.
 
