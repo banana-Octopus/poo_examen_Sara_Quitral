@@ -13,8 +13,10 @@ id (debe ser 3 numeros, ej: 045, 567, 869).
 -solo los dinosaruios terrestres tienen colores secundarios y patrones
 -los dinosaurios acuaticos no se reguistran con edad.
 -los dinosaurios acuaticos se registran si son carnivoros, herbiboros o omniboros(dieta).
--los dinosaurios semi acuaticos reguistran datos de ambos (terrestres y acuaticos).
--
+-los dinosaurios semi acuaticos reguistran datos de ambos (terrestres y acuaticos, menos la forma de moverse).
+-los dinosarurios acuaticos reguistran si tienen aletas, piernas o tentaculos(forma de moverse)
+- los dinos terrestres si tienen patron se puede reguistrar el color secundario.
+
 
 //extra
 
