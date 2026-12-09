@@ -1,14 +1,19 @@
 package model;
 
 public abstract class Dinosaurio {
+    private static final int ALTURA_MINIMA = 10;
+    private static final int ALTURA_MAXIMA=3;
+//    private static final;
+
+
     private String especie;
-    private int altura;
+    private double altura;
     private String color;
     private String nombre;
     private int id;
 
 
-    public Dinosaurio(String nombre, String especie, int altura, int id, String color){
+    protected Dinosaurio(String nombre, String especie, double altura, int id, String color){
         this.especie =especie;
         this.altura = altura;
         this.color = color;
@@ -22,14 +27,18 @@ public abstract class Dinosaurio {
 
     public void setEspecie(String especie) {
         this.especie = especie;
+        if (especie!=null|| especie.isBlank()){
+            throw  new IllegalArgumentException("la especie de dinosaurio no debe estar vacia");
+        }
+        this.especie.trim();
     }
 
-    public int getAltura() {
+    public double getAltura() {
         return altura;
     }
 
-    public void setAltura(int altura) {
-        this.altura = altura;
+    public void setAltura(double altura) {
+        if(altura)
     }
 
     public String getColor() {
