@@ -9,4 +9,20 @@ public class DinoAcuatico extends Dinosaurio{
         this.dieta=dieta;
         this.formaDeMoverse = formaDeMoverse;
     }
+
+    public String getDieta() {
+        return dieta;
+    }
+
+    public void setDieta(String dieta) {
+        this.dieta = dieta;
+    }
+
+    public String getFormaDeMoverse() {
+        return formaDeMoverse;
+    }
+
+    public void setFormaDeMoverse(String formaDeMoverse) {
+        this.formaDeMoverse = formaDeMoverse;
+    }
 }

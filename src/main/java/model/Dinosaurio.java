@@ -1,9 +1,11 @@
 package model;
 
+import java.util.ArrayList;
+import java.util.List;
+
 public abstract class Dinosaurio {
-    private static final int ALTURA_MINIMA = 10;
-    private static final int ALTURA_MAXIMA=3;
 //    private static final;
+    protected static final List<String> colores=List.of("rojo", "naranja", "amarillo", "verde", "azul", "morado", "negro", "blanco");
 
 
     private String especie;
@@ -27,7 +29,7 @@ public abstract class Dinosaurio {
 
     public void setEspecie(String especie) {
         this.especie = especie;
-        if (especie!=null|| especie.isBlank()){
+        if (especie==null|| especie.isBlank()){
             throw  new IllegalArgumentException("la especie de dinosaurio no debe estar vacia");
         }
         this.especie.trim();
@@ -37,8 +39,13 @@ public abstract class Dinosaurio {
         return altura;
     }
 
-    public void setAltura(double altura) {
-        if(altura)
+    public void setAltura(double altura) throws IllegalArgumentException {
+        if (altura < 0.1) {
+            throw new IllegalArgumentException("la altura del dinosaurio debe ser mayor a 10 cm");
+        } else if (altura > 30.0) {
+            throw new IllegalArgumentException("la altura del dinosaurio debe ser menor a 30 metros");
+        }
+        this.altura=altura;
     }
 
     public String getColor() {
@@ -46,7 +53,14 @@ public abstract class Dinosaurio {
     }
 
     public void setColor(String color) {
-        this.color = color;
+        if(color==null||color.isBlank()){
+            throw new IllegalArgumentException("el dinosaurio debe tener un color base");
+        }
+        String colorBase=color.trim().toLowerCase();
+        if(!colores.contains(colorBase)){
+            throw new IllegalArgumentException("color no permitido");
+        }
+        this.color = colorBase;
     }
 
     public String getNombre() {
@@ -54,7 +68,12 @@ public abstract class Dinosaurio {
     }
 
     public void setNombre(String nombre) {
-        this.nombre = nombre;
+        if(nombre==null||nombre.isBlank()){
+            throw new IllegalArgumentException("el nombre del dinosaurio no debe estar vacio");
+        } else if (nombre.trim().length()>30) {
+            throw new IllegalArgumentException("el nombre debe tener maximo 30 caracteres");
+        }
+        this.nombre.trim();
     }
 
     public int getId() {
@@ -62,6 +81,9 @@ public abstract class Dinosaurio {
     }
 
     public void setId(int id) {
+        if (id !=3){
+            throw new IllegalArgumentException("el id debe tener 3 digitos");
+        }
         this.id = id;
     }
 }
