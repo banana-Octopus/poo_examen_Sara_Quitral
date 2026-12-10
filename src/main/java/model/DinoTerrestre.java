@@ -9,7 +9,7 @@ public abstract class DinoTerrestre extends Dinosaurio{
     protected static final List<String> Patrones=List.of("marmolado", "rayas", "manchas", "tuxedo", "flores", "rayas y manchas");
 
 
-    public DinoTerrestre(String nombre, String especie, int altura, int id, String color) {
+    public DinoTerrestre(String nombre, String especie, double altura, int id, String color) {
         super(nombre, especie, altura, id, color);
         this.colorSecundario = colorSecundario;
         this.edad = edad;
