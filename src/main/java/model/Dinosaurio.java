@@ -1,9 +1,8 @@
 package model;
 
-import java.util.ArrayList;
 import java.util.List;
 
-public abstract class Dinosaurio {
+public abstract class Dinosaurio implements  Cuidable{
 //    private static final;
     protected static final List<String> colores=List.of("rojo", "naranja", "amarillo", "verde", "azul", "morado", "negro", "blanco");
 
@@ -13,14 +12,19 @@ public abstract class Dinosaurio {
     private String color;
     private String nombre;
     private int id;
+    private int precioFinal;
+    private String estadoDinosaurio;
 
 
-    protected Dinosaurio(String nombre, String especie, double altura, int id, String color){
+    protected Dinosaurio(String nombre, String especie, double altura, int id, String color, int precioFinal, String estadoDinosaurio){
         this.especie =especie;
         this.altura = altura;
         this.color = color;
         this.nombre = nombre;
         this.id = id;
+        this.precioFinal = this.precioFinal;
+        this.estadoDinosaurio = this.estadoDinosaurio;
+
     }
 
     public String getEspecie() {
@@ -85,5 +89,24 @@ public abstract class Dinosaurio {
             throw new IllegalArgumentException("el id debe tener 3 digitos");
         }
         this.id = id;
+    }
+
+    public int getPrecioFinal() {
+        return precioFinal;
+    }
+
+    public void setPrecioFinal(int precioFinal) {
+        this.precioFinal = precioFinal;
+    }
+
+    public String getEstadoDinosaurio() {
+        return estadoDinosaurio;
+    }
+
+    public void setEstadoDinosaurio(String estadoDinosaurio) {
+        if(estadoDinosaurio!="incuvacion"||estadoDinosaurio!="disponible"||estadoDinosaurio!="vendido"){
+            throw new IllegalArgumentException("los estados solo pueden ser incuvacion, disponible y vendido")
+        }
+        this.estadoDinosaurio = estadoDinosaurio.trim().toLowerCase();
     }
 }

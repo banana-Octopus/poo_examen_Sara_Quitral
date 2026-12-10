@@ -1,7 +1,46 @@
 package model;
 
-public abstract class Dueno extends Dinosaurio {
-    protected Dueno(String nombre, String especie, double altura, int id, String color) {
-        super(nombre, especie, altura, id, color);
+public abstract class Dueno {
+    private int rut;
+    private String nombreDueno;
+    private int telefono;
+
+    public Dueno(int rut, String nombreDueno, int telefono) {
+        this.rut = rut;
+        this.nombreDueno = nombreDueno;
+        this.telefono = telefono;
+    }
+
+    public int getRut() {
+        return rut;
+    }
+
+    public void setRut(int rut) {
+        if (rut!=12){
+            throw new IllegalArgumentException("inserte un rut valido, sin puntos ni guion");
+        }
+        this.rut = rut;
+    }
+
+    public String getNombreDueno() {
+        return nombreDueno;
+    }
+
+    public void setNombreDueno(String nombreDueno) {
+        if(nombreDueno==null||nombreDueno.isBlank()){
+            throw new IllegalArgumentException("el nombre no puede quedar vacio");
+        }
+        this.nombreDueno = nombreDueno.trim().toLowerCase();
+    }
+
+    public int getTelefono() {
+        return telefono;
+    }
+
+    public void setTelefono(int telefono) {
+        if(telefono!=9){
+            throw new IllegalArgumentException("el telefono debe tener 9 digitos");
+        }
+        this.telefono = telefono;
     }
 }
