@@ -1,4 +1,4 @@
-package model;
+package dev.rampmaster.examen_sara_quitral.model;
 
 import java.util.List;
 
@@ -105,7 +105,7 @@ public abstract class Dinosaurio implements  Cuidable{
 
     public void setEstadoDinosaurio(String estadoDinosaurio) {
         if(estadoDinosaurio!="incuvacion"||estadoDinosaurio!="disponible"||estadoDinosaurio!="vendido"){
-            throw new IllegalArgumentException("los estados solo pueden ser incuvacion, disponible y vendido")
+            throw new IllegalArgumentException("los estados solo pueden ser incuvacion, disponible y vendido");
         }
         this.estadoDinosaurio = estadoDinosaurio.trim().toLowerCase();
     }

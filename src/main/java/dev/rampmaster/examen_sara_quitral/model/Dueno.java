@@ -1,4 +1,4 @@
-package model;
+package dev.rampmaster.examen_sara_quitral.model;
 
 public abstract class Dueno {
     private int rut;

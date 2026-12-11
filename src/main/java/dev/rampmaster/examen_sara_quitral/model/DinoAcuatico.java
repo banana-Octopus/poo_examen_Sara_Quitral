@@ -1,4 +1,4 @@
-package model;
+package dev.rampmaster.examen_sara_quitral.model;
 
 public class DinoAcuatico extends Dinosaurio{
     private static final int PRECIO_BASE_ACUATICO = 30000;

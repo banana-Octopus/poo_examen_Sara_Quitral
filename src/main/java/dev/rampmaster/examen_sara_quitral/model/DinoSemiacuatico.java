@@ -1,21 +1,36 @@
-package model;
+package dev.rampmaster.examen_sara_quitral.model;
 
-import java.util.List;
+public abstract class DinoSemiacuatico  extends Dinosaurio{
+    private static final int PRECIO_BASE_SEMIACUATICO=35000;
 
-public abstract class DinoTerrestre extends Dinosaurio{
-    private static final int PRECIO_BASE_TERRESTRE = 20000;
-
+    private String dieta;
     private String colorSecundario;
     private String edad;
     private boolean patron;
-    protected static final List<String> Patrones=List.of("marmolado", "rayas", "manchas", "tuxedo", "flores", "rayas y manchas");
 
 
-    public DinoTerrestre(String nombre, String especie, double altura, int id, String color, int precioFinal, String estadoDinosaurio) {
+
+
+    public DinoSemiacuatico(String nombre, String especie, double altura, int id, String color, int precioFinal, String estadoDinosaurio) {
         super(nombre, especie, altura, id, color, precioFinal, estadoDinosaurio);
-        this.colorSecundario = colorSecundario;
+        this.dieta = dieta;
+        this.colorSecundario =colorSecundario;
         this.edad = edad;
         this.patron = patron;
+    }
+
+    public String getDieta() {
+        return dieta;
+    }
+
+    public void setDieta(String dieta) {
+        if(dieta==null||dieta.isBlank()){
+            throw new IllegalArgumentException("la dieta no debe ser nula");
+        }
+        if(dieta!="carnivora"||dieta!="herbivora"||dieta!="omnivora"){
+            throw new IllegalArgumentException("la dieta debe ser, canivora, herbivora o omnivora");
+        }
+        this.dieta = dieta.trim().toLowerCase();
     }
 
     public String getColorSecundario() {
@@ -35,7 +50,7 @@ public abstract class DinoTerrestre extends Dinosaurio{
         if (edad!="bebe"||edad!="adolecente"||edad!="adulto"){
             throw new IllegalArgumentException("la edad, debe ser bebe, adolecente o adulto");
         }
-        this.edad = edad;
+        this.edad = edad.trim().toLowerCase();
     }
 
     public boolean isPatron() {
@@ -56,22 +71,23 @@ public abstract class DinoTerrestre extends Dinosaurio{
             throw new IllegalArgumentException("debes poner un patron valido");
         }
     }
+
     @Override
     public void setPrecioFinal (int setPrecioFinal){
         if (edad.equals("bebe")){
-            setPrecioFinal= PRECIO_BASE_TERRESTRE;
+            setPrecioFinal= PRECIO_BASE_SEMIACUATICO;
         } else if (edad.equals("adolecente")) {
-            setPrecioFinal= PRECIO_BASE_TERRESTRE *2;
+            setPrecioFinal= PRECIO_BASE_SEMIACUATICO *2;
         } else if (edad.equals("adulto")) {
-            setPrecioFinal= PRECIO_BASE_TERRESTRE *3;
+            setPrecioFinal= PRECIO_BASE_SEMIACUATICO *3;
         }
         if (patron==true){
-            setPrecioFinal= (int) (PRECIO_BASE_TERRESTRE *0.90);
+            setPrecioFinal= (int) (PRECIO_BASE_SEMIACUATICO *0.90);
         }
         if (getAltura() >=0.6 && getAltura()<30){
-            setPrecioFinal= (int) (PRECIO_BASE_TERRESTRE*0.75);
-        } else if (getAltura()>=1 && edad.equals("adulto")) {
-            setPrecioFinal=(int) (PRECIO_BASE_TERRESTRE*0.60);
+            setPrecioFinal= (int) (PRECIO_BASE_SEMIACUATICO*0.75);
+        } else if (getAltura()>=1 ) {
+            setPrecioFinal=(int) (PRECIO_BASE_SEMIACUATICO*0.60);
 
         }
     }
