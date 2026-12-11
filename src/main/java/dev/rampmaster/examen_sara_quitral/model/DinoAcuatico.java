@@ -49,4 +49,9 @@ public class DinoAcuatico extends Dinosaurio{
             setPrecioFinal=(int) (PRECIO_BASE_ACUATICO*0.60);
         }
     }
+
+    @Override
+    public String generarFichaCuidados() {
+        return "";
+    }
 }

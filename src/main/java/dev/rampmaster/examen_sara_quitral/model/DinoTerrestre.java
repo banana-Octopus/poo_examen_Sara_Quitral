@@ -75,4 +75,8 @@ public abstract class DinoTerrestre extends Dinosaurio{
 
         }
     }
+    @Override
+    public String generarFichaCuidados() {
+        return "";
+    }
 }

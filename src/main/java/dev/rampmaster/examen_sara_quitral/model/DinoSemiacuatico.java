@@ -91,4 +91,8 @@ public abstract class DinoSemiacuatico  extends Dinosaurio{
 
         }
     }
+    @Override
+    public String generarFichaCuidados() {
+        return "";
+    }
 }

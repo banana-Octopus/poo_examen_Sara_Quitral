@@ -1,24 +1,101 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.CheckBox?>
+<?import javafx.scene.control.ChoiceBox?>
 <?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ScrollBar?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
 <?import javafx.scene.control.TextField?>
+<?import javafx.scene.image.Image?>
+<?import javafx.scene.image.ImageView?>
 <?import javafx.scene.layout.AnchorPane?>
+<?import javafx.scene.layout.HBox?>
 <?import javafx.scene.layout.VBox?>
 <?import javafx.scene.text.Font?>
 
-
-<AnchorPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="541.0" prefWidth="872.0" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1">
+<AnchorPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="585.0" prefWidth="901.0" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1">
    <children>
-      <Label layoutX="163.0" layoutY="14.0" text="Tienda de dinosario don Cipriano spa" textFill="#6c2e86">
+      <ImageView fitHeight="585.0" fitWidth="947.0" opacity="0.38" pickOnBounds="true">
+         <image>
+            <Image url="@../../../../../../../../Imágenes/images.jpeg" />
+         </image></ImageView>
+      <Label layoutX="161.0" layoutY="14.0" text="Tienda de dinosario don Cipriano spa" textFill="#6c2e86">
          <font>
             <Font name="DejaVu Serif Bold" size="26.0" />
          </font>
       </Label>
-      <VBox layoutX="14.0" layoutY="52.0" prefHeight="347.0" prefWidth="292.0">
+      <VBox layoutX="14.0" layoutY="52.0" prefHeight="259.0" prefWidth="292.0">
          <children>
-            <Label text="Label" />
+            <Label text="especie" />
+            <TextField />
+            <Label text="altura" />
+            <TextField />
+            <Label text="color" />
+            <TextField />
+            <Label text="nombre" />
+            <TextField />
+            <Label text="estado" />
+            <TextField />
+            <Label text="tipo de dinosaurio" />
+            <ChoiceBox prefWidth="150.0" />
+         </children>
+      </VBox>
+      <Label fx:id="setAlertaLabelMensaje" layoutX="336.0" layoutY="321.0" prefHeight="77.0" prefWidth="562.0" text="Label" visible="false" />
+      <HBox layoutX="14.0" layoutY="551.0" prefHeight="27.0" prefWidth="178.0">
+         <children>
+            <Button defaultButton="true" mnemonicParsing="false" text="guardar" />
+            <Button cancelButton="true" mnemonicParsing="false" prefHeight="27.0" prefWidth="71.0" text="limpiar" />
+         </children>
+      </HBox>
+      <VBox layoutX="14.0" layoutY="339.0" prefHeight="75.0" prefWidth="292.0">
+         <children>
+            <Label text="edad" />
+            <TextField />
+            <CheckBox mnemonicParsing="false" text="tiene patron" />
+            <Label text="color secundario" />
             <TextField />
          </children>
       </VBox>
+      <HBox layoutX="336.0" layoutY="279.0" prefHeight="27.0" prefWidth="196.0">
+         <children>
+            <Button defaultButton="true" mnemonicParsing="false" prefHeight="27.0" prefWidth="77.0" text="guardar" />
+            <Button cancelButton="true" mnemonicParsing="false" prefHeight="27.0" prefWidth="80.0" text="eliminar" />
+         </children>
+      </HBox>
+      <VBox layoutX="14.0" layoutY="461.0" prefHeight="75.0" prefWidth="292.0">
+         <children>
+            <Label text="dieta" />
+            <TextField />
+            <Label text="forma de moverse" />
+            <TextField />
+         </children>
+      </VBox>
+      <VBox layoutX="336.0" layoutY="45.0" prefHeight="235.0" prefWidth="546.0">
+         <children>
+            <TableView prefHeight="207.0" prefWidth="546.0">
+              <columns>
+                  <TableColumn prefWidth="37.5" text="id" />
+                <TableColumn prefWidth="112.5" text="especie" />
+                <TableColumn prefWidth="45.5" text="altura" />
+                  <TableColumn prefWidth="104.5" text="color" />
+                  <TableColumn prefWidth="86.5" text="tipo" />
+                  <TableColumn prefWidth="63.5" text="estado" />
+                  <TableColumn prefWidth="38.5" text="edad" />
+                  <TableColumn prefWidth="111.5" text="patron" />
+                  <TableColumn prefWidth="69.5" text="color secundario" />
+                  <TableColumn prefWidth="80.5" text="dieta" />
+                  <TableColumn prefWidth="97.0" text="extremidades" />
+              </columns>
+            </TableView>
+            <ScrollBar />
+         </children>
+      </VBox>
+      <ImageView fitHeight="585.0" fitWidth="947.0" layoutX="10.0" layoutY="10.0" pickOnBounds="true">
+         <image>
+            <Image url="@https:/cl.pinterest.com/pin/71213237851197771" />
+         </image>
+      </ImageView>
    </children>
 </AnchorPane>
