@@ -1,6 +1,6 @@
 package dev.rampmaster.examen_sara_quitral.model;
 
-public abstract class DinoSemiacuatico  extends Dinosaurio{
+public class DinoSemiacuatico  extends Dinosaurio{
     private static final int PRECIO_BASE_SEMIACUATICO=35000;
 
     private String dieta;
@@ -39,6 +39,9 @@ public abstract class DinoSemiacuatico  extends Dinosaurio{
     public void setColorSecundario(String colorSecundario) {
         colorSecundario= String.valueOf(Dinosaurio.colores);
         this.colorSecundario = colorSecundario;
+        if(colorSecundario != null && colorSecundario.trim().toLowerCase().equalsIgnoreCase(getColor())){
+            throw new IllegalArgumentException("el color secundario no debe ser igual al color base");
+        }
     }
 
     public String getEdad() {

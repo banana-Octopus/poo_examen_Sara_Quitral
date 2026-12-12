@@ -12,10 +12,14 @@ import java.util.List;
 
 public class MyDinosaurioDAO implements DinosauriosDAO{
     private static final String SQL_SELECT_ALL = "SELECT * FROM dinosaurios";
-    private static final String SQL_TERRESTRE ="";
-    private static final String SQL_ACUATICO="";
-    private static final String SQL_SEMIACUATICO="";
+    private static final String SQL_TERRESTRE ="INSERT INTO dinosaurios(id, especie, nombre, altura, color, estado,ead, patron,color_secundario,dieta, formaDeMoverse)"+
+            "VALUES (?,?,?,?,?,?,?,?,?,?,?)";
+    private static final String SQL_ACUATICO="INSERT INTO dinosaurios(id, especie, nombre, altura, color, estado,ead, patron,color_secundario,dieta, formaDeMoverse)" +
+            "VALUES (?,?,?,?,?,?,?,?,?,?,?)";
+    private static final String SQL_SEMIACUATICO="INSERT INTO dinosaurios(id, especie, nombre, altura, color, estado,ead, patron,color_secundario,dieta, formaDeMoverse)" +
+            "VALUES (?,?,?,?,?,?,?,?,?,?,?)";
     private static final String SQL_DELETE = "DELETE FROM dinosaurios WHERE id = ?";
+    private static final String SQL_UPDATE="UPDATE dinosaurios SET nombre=?, alura=?, edad=?, estado=? WHERE id=?";
 
 
     @Override
@@ -37,22 +41,22 @@ public class MyDinosaurioDAO implements DinosauriosDAO{
                 if(id_tipo==1){
                     String edad=rs.getString("edad");
                     boolean patron=rs.getBoolean("patron");
-                    String color_secundario=rs.getString("color secundario");
-                    dinosaurio= new DinoTerrestre(id,especie,nombre,altura,color,estado,edad,patron,color_secundario);
+                    String color_secundario=rs.getString("color_secundario");
+                    dinosaurio= new DinoTerrestre(especie,nombre,altura,color,estado,edad,patron,color_secundario);
                     ((DinoTerrestre)dinosaurio).setPatron(patron);
                 }else if(id_tipo==2){
                     String dieta=rs.getString("dieta");
-                    String forma_de_moverse=rs.getString("forma de moverse");
-                    dinosaurio=new DinoAcuatico(id,especie,nombre,altura,color,estado,dieta,forma_de_moverse);
+                    String forma_de_moverse=rs.getString("forma_de_moverse");
+                    dinosaurio=new DinoAcuatico(especie,nombre,altura,color,estado,dieta,forma_de_moverse);
                 }else{
                     String edad=rs.getString("edad");
                     boolean patron=rs.getBoolean("patron");
                     String color_secundario=rs.getString("color secundario");
                     String dieta=rs.getString("dieta");
-                    dinosaurio=new DinoSemiacuatico(id,especie,nombre,altura,color,estado,edad,patron,color_secundario,dieta);
+                    dinosaurio= new DinoSemiacuatico(especie,nombre,altura,color,estado,edad,patron,color_secundario,dieta);
                     ((DinoSemiacuatico)dinosaurio).setPatron(patron);
                 }
-                dinosaurios.setId(id);
+                dinosaurio.setId(id);
                 dinosaurios.add(dinosaurio);
             }
 
@@ -65,21 +69,33 @@ public class MyDinosaurioDAO implements DinosauriosDAO{
     @Override
     public void insertar(Dinosaurio dinosaurio) throws PersistenciaException {
         String sql;
-
+        if (dinosaurio instanceof DinoTerrestre) {
+            sql= SQL_TERRESTRE;
+        } else if (dinosaurio instanceof  DinoAcuatico) {
+            sql=SQL_ACUATICO;
+        }else {
+            sql=SQL_SEMIACUATICO;
+        }
         try (Connection con = ConexionBD.getConnection();
              PreparedStatement ps = con.prepareStatement(sql, Statement.RETURN_GENERATED_KEYS)) {
             ps.setInt(1,dinosaurio.getId());
             ps.setString(2,dinosaurio.getEspecie());
-            ps.setDouble(3,dinosaurio.getAltura());
-            ps.setString(4, dinosaurio.getColor());
-            ps.setString(5,dinosaurio.getEstadoDinosaurio());
+            ps.setString(3,dinosaurio.getNombre());
+            ps.setDouble(4,dinosaurio.getAltura());
+            ps.setString(5, dinosaurio.getColor());
+            ps.setString(6,dinosaurio.getEstadoDinosaurio());
             if (dinosaurio instanceof DinoTerrestre terrestre){
-                ps.setString(6, terrestre.getEdad());
-                ps.setBoolean(7, terrestre.isPatron());
-                ps.setString(8, terrestre.getColorSecundario());
+                ps.setString(7, terrestre.getEdad());
+                ps.setBoolean(8, terrestre.isPatron());
+                ps.setString(9, terrestre.getColorSecundario());
             } else if (dinosaurio instanceof DinoAcuatico acuatico) {
-                ps.setString(9, acuatico.getDieta());
-                ps.setString(10,acuatico.getFormaDeMoverse());
+                ps.setString(10, acuatico.getDieta());
+                ps.setString(11,acuatico.getFormaDeMoverse());
+            } else if (dinosaurio instanceof  DinoSemiacuatico semiAcuatico) {
+                ps.setString(7, semiAcuatico.getEdad());
+                ps.setBoolean(8, semiAcuatico.isPatron());
+                ps.setString(9, semiAcuatico.getColorSecundario());
+                ps.setString(10, semiAcuatico.getDieta());
             }
             ps.executeUpdate();
             try (ResultSet claves = ps.getGeneratedKeys()) {
@@ -93,12 +109,20 @@ public class MyDinosaurioDAO implements DinosauriosDAO{
     }
         @Override
     public void actualizar(Dinosaurio dinosaurio) throws PersistenciaException {
-        String sql;
+            try (Connection con = ConexionBD.getConnection();
+             PreparedStatement ps = con.prepareStatement(SQL_UPDATE)){
+//                nombre, edad, altura, demostrando el paso del tiempo de los dinosaurios que no han sido comprados.
+                ps.setString(3,dinosaurio.getNombre());
+                ps.setDouble(4,dinosaurio.getAltura());
+                ps.setString(6,dinosaurio.getEstadoDinosaurio());
+                if (dinosaurio instanceof DinoTerrestre terrestre){
+                    ps.setString(7, terrestre.getEdad());
+                } else if (dinosaurio instanceof  DinoSemiacuatico semiAcuatico) {
+                    ps.setString(7, semiAcuatico.getEdad());
+                }
+                ps.executeUpdate();
 
-        try (Connection con = ConexionBD.getConnection();
-             PreparedStatement ps = con.prepareStatement(sql){
-                 
-        } catch (SQLException e) {
+            } catch (SQLException e) {
             throw new RuntimeException(e);
 
         }
@@ -118,10 +142,6 @@ public class MyDinosaurioDAO implements DinosauriosDAO{
         }catch (SQLException e){
             throw new PersistenciaException("error al eliminar los datos", e);
         }
-
-    }
-    //Capacidad máxima por tipo Máximo 10 terrestres, 6 acuáticos y 6 semiacuáticos, sin contar los vendidos
-    public void capacidadDinosaurios(){
 
     }
 }

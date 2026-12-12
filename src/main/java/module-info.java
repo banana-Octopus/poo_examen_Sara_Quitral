@@ -7,6 +7,7 @@ module dev.rampmaster.examen_sara_quitral {
     requires org.kordamp.bootstrapfx.core;
     requires java.desktop;
     requires java.sql;
+    requires javafx.media;
 
     opens dev.rampmaster.examen_sara_quitral to com.google.gson;
 

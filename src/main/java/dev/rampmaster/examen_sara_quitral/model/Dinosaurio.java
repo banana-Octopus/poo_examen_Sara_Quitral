@@ -6,7 +6,6 @@ public abstract class Dinosaurio implements  Cuidable{
 //    private static final;
     protected static final List<String> colores=List.of("rojo", "naranja", "amarillo", "verde", "azul", "morado", "negro", "blanco");
 
-
     private String especie;
     private double altura;
     private String color;

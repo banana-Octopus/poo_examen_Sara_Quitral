@@ -3,7 +3,7 @@ package dev.rampmaster.examen_sara_quitral.model;
 import java.util.List;
 import java.util.Objects;
 
-public abstract class DinoTerrestre extends Dinosaurio{
+public class DinoTerrestre extends Dinosaurio{
     private static final int PRECIO_BASE_TERRESTRE = 20000;
 
     private String colorSecundario;
@@ -26,6 +26,9 @@ public abstract class DinoTerrestre extends Dinosaurio{
     public void setColorSecundario(String colorSecundario) {
         colorSecundario= String.valueOf(Dinosaurio.colores);
         this.colorSecundario = colorSecundario;
+        if(colorSecundario != null && colorSecundario.trim().toLowerCase().equalsIgnoreCase(getColor())){
+            throw new IllegalArgumentException("el color secundario no debe ser igual al color base");
+        }
     }
 
     public String getEdad() {

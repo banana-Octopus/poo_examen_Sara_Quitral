@@ -28,7 +28,7 @@ public class MainController {
     @FXML private TableView<Dinosaurio>tabla;
     @FXML private TableColumn<Dinosaurio,Number> colId;
     @FXML private TableColumn<Dinosaurio, String> colEspecie;
-
+    @FXML private TableColumn<Dinosaurio, String> colNombre;
 
 
 

@@ -49,7 +49,15 @@ public abstract class Dueno {
     }
 
     //Máximo 3 dinosaurios por dueño.
-    public void ComprarDinosaurio(){
+    public void ComprarDinosaurio(Dinosaurio dinosaurio){
+        if(dinosaurio==null){
+            throw new IllegalArgumentException("el dinosaurio no debe ser nulo");
+        }
+        if(dinosaurios.size()>3){
+            throw new IllegalArgumentException("el dueño ya tiene 3 dinosaurios");
+        }
+        dinosaurios.add(dinosaurio);
+        dinosaurio.setEstadoDinosaurio("vendido");
 
     }
 }
