@@ -45,8 +45,8 @@
       <Label fx:id="setAlertaLabelMensaje" layoutX="336.0" layoutY="494.0" prefHeight="90.0" prefWidth="562.0" text="alerta" visible="false" />
       <HBox layoutX="14.0" layoutY="551.0" prefHeight="27.0" prefWidth="178.0">
          <children>
-            <Button defaultButton="true" mnemonicParsing="false" text="guardar" />
-            <Button cancelButton="true" mnemonicParsing="false" prefHeight="27.0" prefWidth="71.0" text="limpiar" />
+            <Button fx:id="onReguistrar" defaultButton="true" mnemonicParsing="false" text="guardar" />
+            <Button fx:id="Limpiar" cancelButton="true" mnemonicParsing="false" prefHeight="27.0" prefWidth="71.0" text="limpiar" />
          </children>
       </HBox>
       <VBox layoutX="14.0" layoutY="339.0" prefHeight="75.0" prefWidth="292.0">
@@ -106,7 +106,7 @@
       <HBox layoutX="336.0" layoutY="461.0" prefHeight="27.0" prefWidth="178.0">
          <children>
             <Button defaultButton="true" mnemonicParsing="false" text="guardar" />
-            <Button cancelButton="true" mnemonicParsing="false" prefHeight="27.0" prefWidth="71.0" text="limpiar" />
+            <Button fx:id="LimpiarDueño" cancelButton="true" mnemonicParsing="false" prefHeight="27.0" prefWidth="71.0" text="limpiar" />
          </children>
       </HBox>
       <ImageView fitHeight="585.0" fitWidth="947.0" layoutX="10.0" layoutY="10.0" pickOnBounds="true">
