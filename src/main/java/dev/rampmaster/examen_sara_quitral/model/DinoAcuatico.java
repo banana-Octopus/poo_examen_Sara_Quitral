@@ -8,8 +8,8 @@ public class DinoAcuatico extends Dinosaurio{
 
     public DinoAcuatico(String nombre, String especie, int altura, int id, String color, int precioFinal, String estadoDinosaurio) {
         super(nombre, especie, altura, id, color, precioFinal, estadoDinosaurio);
-        this.dieta=dieta;
-        this.formaDeMoverse = formaDeMoverse;
+        setDieta(dieta);
+        setFormaDeMoverse(formaDeMoverse);
     }
 
     public String getDieta() {
@@ -20,10 +20,11 @@ public class DinoAcuatico extends Dinosaurio{
         if(dieta==null||dieta.isBlank()){
             throw new IllegalArgumentException("la dieta no debe ser nula");
         }
-        if(dieta!="carnivora"||dieta!="herbivora"||dieta!="omnivora"){
+        if(dieta.equals("carnivora") || dieta.equals("herbivora") || dieta.equals("omnivora")){
+            this.dieta = dieta.trim().toLowerCase();
+        }else{
             throw new IllegalArgumentException("la dieta debe ser, canivora, herbivora o omnivora");
         }
-        this.dieta = dieta.trim().toLowerCase();
     }
 
 
@@ -35,18 +36,21 @@ public class DinoAcuatico extends Dinosaurio{
         if (formaDeMoverse==null||formaDeMoverse.isBlank()) {
             throw new IllegalArgumentException("el campo no debe de estar vacio");
         }
-        if (formaDeMoverse!="aletas"||formaDeMoverse!="patitas"||formaDeMoverse!="tentaculos"){
+        if (formaDeMoverse.equals("aletas") || formaDeMoverse.equals("patitas") || formaDeMoverse.equals("tentaculos")){
+            this.formaDeMoverse=formaDeMoverse.trim().toLowerCase();
+
+        }else {
             throw new IllegalArgumentException("el dinosario solo puede tener, aletas, patitas o tentaculos");
         }
-        this.formaDeMoverse=formaDeMoverse.trim().toLowerCase();
+
     }
 
     @Override
     public void setPrecioFinal (int setPrecioFinal){
         if (getAltura() >=0.6 && getAltura()<30){
-            setPrecioFinal= (int) (PRECIO_BASE_ACUATICO*0.75);
+            setPrecioFinal= (int) (PRECIO_BASE_ACUATICO*0.15);
         } else if (getAltura()>=1 ) {
-            setPrecioFinal=(int) (PRECIO_BASE_ACUATICO*0.60);
+            setPrecioFinal=(int) (PRECIO_BASE_ACUATICO*0.30);
         }
     }
 

@@ -6,6 +6,7 @@ module dev.rampmaster.examen_sara_quitral {
     requires net.synedra.validatorfx;
     requires org.kordamp.bootstrapfx.core;
     requires java.desktop;
+    requires java.sql;
 
     opens dev.rampmaster.examen_sara_quitral to com.google.gson;
 

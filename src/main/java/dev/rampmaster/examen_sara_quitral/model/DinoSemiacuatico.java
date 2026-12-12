@@ -9,14 +9,12 @@ public abstract class DinoSemiacuatico  extends Dinosaurio{
     private boolean patron;
 
 
-
-
     public DinoSemiacuatico(String nombre, String especie, double altura, int id, String color, int precioFinal, String estadoDinosaurio) {
         super(nombre, especie, altura, id, color, precioFinal, estadoDinosaurio);
-        this.dieta = dieta;
-        this.colorSecundario =colorSecundario;
-        this.edad = edad;
-        this.patron = patron;
+        setDieta(dieta);
+        setColorSecundario(colorSecundario);
+        setEdad(edad);
+        setPatron(patron);
     }
 
     public String getDieta() {
@@ -27,10 +25,11 @@ public abstract class DinoSemiacuatico  extends Dinosaurio{
         if(dieta==null||dieta.isBlank()){
             throw new IllegalArgumentException("la dieta no debe ser nula");
         }
-        if(dieta!="carnivora"||dieta!="herbivora"||dieta!="omnivora"){
+        if(dieta.equals("carnivora") || dieta.equals("herbivora") || dieta.equals("omnivora")){
+            this.dieta = dieta.trim().toLowerCase();
+            }else{
             throw new IllegalArgumentException("la dieta debe ser, canivora, herbivora o omnivora");
         }
-        this.dieta = dieta.trim().toLowerCase();
     }
 
     public String getColorSecundario() {
@@ -47,10 +46,11 @@ public abstract class DinoSemiacuatico  extends Dinosaurio{
     }
 
     public void setEdad(String edad) {
-        if (edad!="bebe"||edad!="adolecente"||edad!="adulto"){
+        if (edad.equals("bebe") || edad.equals("adolecente") || edad.equals("adulto")) {
+            this.edad = edad;
+        } else {
             throw new IllegalArgumentException("la edad, debe ser bebe, adolecente o adulto");
         }
-        this.edad = edad.trim().toLowerCase();
     }
 
     public boolean isPatron() {
@@ -65,7 +65,7 @@ public abstract class DinoSemiacuatico  extends Dinosaurio{
         this.patron = patron;
     }
     public String setPatrones(String patrones) throws IllegalArgumentException {
-        if(this.patron==true){
+        if(patron==true){
             return patrones;
         }else {
             throw new IllegalArgumentException("debes poner un patron valido");
@@ -82,12 +82,12 @@ public abstract class DinoSemiacuatico  extends Dinosaurio{
             setPrecioFinal= PRECIO_BASE_SEMIACUATICO *3;
         }
         if (patron==true){
-            setPrecioFinal= (int) (PRECIO_BASE_SEMIACUATICO *0.90);
+            setPrecioFinal= (int) (PRECIO_BASE_SEMIACUATICO *0.10);
         }
         if (getAltura() >=0.6 && getAltura()<30){
-            setPrecioFinal= (int) (PRECIO_BASE_SEMIACUATICO*0.75);
+            setPrecioFinal= (int) (PRECIO_BASE_SEMIACUATICO*0.15);
         } else if (getAltura()>=1 ) {
-            setPrecioFinal=(int) (PRECIO_BASE_SEMIACUATICO*0.60);
+            setPrecioFinal=(int) (PRECIO_BASE_SEMIACUATICO*0.30);
 
         }
     }

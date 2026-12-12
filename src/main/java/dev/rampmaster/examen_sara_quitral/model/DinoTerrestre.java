@@ -1,6 +1,7 @@
 package dev.rampmaster.examen_sara_quitral.model;
 
 import java.util.List;
+import java.util.Objects;
 
 public abstract class DinoTerrestre extends Dinosaurio{
     private static final int PRECIO_BASE_TERRESTRE = 20000;
@@ -8,14 +9,14 @@ public abstract class DinoTerrestre extends Dinosaurio{
     private String colorSecundario;
     private String edad;
     private boolean patron;
-    protected static final List<String> Patrones=List.of("marmolado", "rayas", "manchas", "tuxedo", "flores", "rayas y manchas");
+    protected static final List<String> patrones=List.of("marmolado", "rayas", "manchas", "tuxedo", "flores", "rayas y manchas");
 
 
     public DinoTerrestre(String nombre, String especie, double altura, int id, String color, int precioFinal, String estadoDinosaurio) {
         super(nombre, especie, altura, id, color, precioFinal, estadoDinosaurio);
-        this.colorSecundario = colorSecundario;
-        this.edad = edad;
-        this.patron = patron;
+        setColorSecundario(colorSecundario);
+        setEdad(edad);
+        setPatron(patron);
     }
 
     public String getColorSecundario() {
@@ -32,10 +33,11 @@ public abstract class DinoTerrestre extends Dinosaurio{
     }
 
     public void setEdad(String edad) {
-        if (edad!="bebe"||edad!="adolecente"||edad!="adulto"){
+        if (edad.equals("bebe") || edad.equals("adolecente") || edad.equals("adulto")) {
+            this.edad = edad;
+        } else {
             throw new IllegalArgumentException("la edad, debe ser bebe, adolecente o adulto");
         }
-        this.edad = edad;
     }
 
     public boolean isPatron() {
@@ -66,12 +68,12 @@ public abstract class DinoTerrestre extends Dinosaurio{
             setPrecioFinal= PRECIO_BASE_TERRESTRE *3;
         }
         if (patron==true){
-            setPrecioFinal= (int) (PRECIO_BASE_TERRESTRE *0.90);
+            setPrecioFinal= (int) (PRECIO_BASE_TERRESTRE *0.10);
         }
         if (getAltura() >=0.6 && getAltura()<30){
-            setPrecioFinal= (int) (PRECIO_BASE_TERRESTRE*0.75);
+            setPrecioFinal= (int) (PRECIO_BASE_TERRESTRE*0.15);
         } else if (getAltura()>=1 && edad.equals("adulto")) {
-            setPrecioFinal=(int) (PRECIO_BASE_TERRESTRE*0.60);
+            setPrecioFinal=(int) (PRECIO_BASE_TERRESTRE*0.30);
 
         }
     }

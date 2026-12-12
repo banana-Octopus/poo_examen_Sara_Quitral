@@ -1,14 +1,18 @@
 package dev.rampmaster.examen_sara_quitral.model;
 
+import java.util.List;
+
 public abstract class Dueno {
     private int rut;
     private String nombreDueno;
     private int telefono;
+    protected static final List<Dinosaurio> dinosaurios = List.of();
 
     public Dueno(int rut, String nombreDueno, int telefono) {
-        this.rut = rut;
-        this.nombreDueno = nombreDueno;
-        this.telefono = telefono;
+        setRut(rut);
+        setNombreDueno(nombreDueno);
+        setTelefono(telefono);
+
     }
 
     public int getRut() {
@@ -42,5 +46,10 @@ public abstract class Dueno {
             throw new IllegalArgumentException("el telefono debe tener 9 digitos");
         }
         this.telefono = telefono;
+    }
+
+    //Máximo 3 dinosaurios por dueño.
+    public void ComprarDinosaurio(){
+
     }
 }

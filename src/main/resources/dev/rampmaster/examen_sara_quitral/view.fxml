@@ -78,7 +78,8 @@
               <columns>
                   <TableColumn prefWidth="37.5" text="id" />
                 <TableColumn prefWidth="112.5" text="especie" />
-                <TableColumn prefWidth="45.5" text="altura" />
+                  <TableColumn prefWidth="98.0" text="nombre" />
+                <TableColumn prefWidth="60.0" text="altura" />
                   <TableColumn prefWidth="104.5" text="color" />
                   <TableColumn prefWidth="86.5" text="tipo" />
                   <TableColumn prefWidth="63.5" text="estado" />

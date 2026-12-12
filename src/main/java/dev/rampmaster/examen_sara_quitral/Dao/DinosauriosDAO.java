@@ -11,4 +11,5 @@ public interface DinosauriosDAO {
     void actualizar(Dinosaurio dinosaurio) throws PersistenciaException;
     void limpiar(Dinosaurio dinosaurio) throws PersistenciaException;
     void eliminar(int id) throws PersistenciaException;
+
 }

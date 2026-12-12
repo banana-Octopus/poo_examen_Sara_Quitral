@@ -17,13 +17,13 @@ public abstract class Dinosaurio implements  Cuidable{
 
 
     protected Dinosaurio(String nombre, String especie, double altura, int id, String color, int precioFinal, String estadoDinosaurio){
-        this.especie =especie;
-        this.altura = altura;
-        this.color = color;
-        this.nombre = nombre;
-        this.id = id;
-        this.precioFinal = this.precioFinal;
-        this.estadoDinosaurio = this.estadoDinosaurio;
+        setEspecie(especie);
+        setAltura(altura);
+        setColor(color);
+        setNombre(nombre);
+        setId(id);
+        setPrecioFinal(precioFinal);
+        setEstadoDinosaurio(estadoDinosaurio);
 
     }
 
@@ -77,7 +77,7 @@ public abstract class Dinosaurio implements  Cuidable{
         } else if (nombre.trim().length()>30) {
             throw new IllegalArgumentException("el nombre debe tener maximo 30 caracteres");
         }
-        this.nombre.trim();
+        this.nombre=nombre;
     }
 
     public int getId() {
@@ -104,9 +104,11 @@ public abstract class Dinosaurio implements  Cuidable{
     }
 
     public void setEstadoDinosaurio(String estadoDinosaurio) {
-        if(estadoDinosaurio!="incuvacion"||estadoDinosaurio!="disponible"||estadoDinosaurio!="vendido"){
+        if (estadoDinosaurio.equals("incuvacion") || estadoDinosaurio.equals("disponible") || estadoDinosaurio.equals("vendido")) {
+            this.estadoDinosaurio = estadoDinosaurio.trim().toLowerCase();
+        } else {
             throw new IllegalArgumentException("los estados solo pueden ser incuvacion, disponible y vendido");
         }
-        this.estadoDinosaurio = estadoDinosaurio.trim().toLowerCase();
     }
+
 }

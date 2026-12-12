@@ -1,7 +1,14 @@
 package dev.rampmaster.examen_sara_quitral.controller;
 
+import dev.rampmaster.examen_sara_quitral.Dao.DinosauriosDAO;
+import dev.rampmaster.examen_sara_quitral.Dao.MyDinosaurioDAO;
+import dev.rampmaster.examen_sara_quitral.model.Dinosaurio;
+import javafx.collections.FXCollections;
+import javafx.collections.ObservableList;
 import javafx.fxml.FXML;
 import javafx.scene.control.Label;
+import javafx.scene.control.TableColumn;
+import javafx.scene.control.TableView;
 import javafx.scene.paint.Color;
 
 public class MainController {
@@ -13,8 +20,14 @@ public class MainController {
     public final static String ALERTA_LECTURA = "error al leer el archivo";
     public final static String ALERTA_ESCRITURA = "error al escribir archivo";
 
+    private final DinosauriosDAO dao=MyDinosaurioDAO;
+
+    private final ObservableList<Dinosaurio> datos = FXCollections.observableArrayList();
 
     @FXML private Label alertaLabel;
+    @FXML private TableView<Dinosaurio>tabla;
+    @FXML private TableColumn<Dinosaurio,Number> colId;
+    @FXML private TableColumn<Dinosaurio, String> colEspecie;
 
 
 
